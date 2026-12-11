@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.docker
+.git/
+.pytest_cache/
+.streamlit/secrets.toml
+data/enterprise.db

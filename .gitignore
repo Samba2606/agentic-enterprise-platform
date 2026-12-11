@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/enterprise.db
+.streamlit/secrets.toml
+.env.docker
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+# Python testing and coverage
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env.*
+!.env.example
