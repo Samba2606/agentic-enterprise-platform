@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -14,6 +16,8 @@ from backend.routes.auth import router as auth_router
 
 
 setup_logging()
+
+logger = logging.getLogger(__name__)
 
 
 app = FastAPI(
@@ -61,6 +65,8 @@ def readiness_check():
         }
 
     except SQLAlchemyError:
+        logger.exception("Database readiness check failed")
+
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database is unavailable",
