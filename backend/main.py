@@ -13,6 +13,7 @@ from backend.logging_config import setup_logging
 from backend.rate_limiter import limiter
 from backend.routes.chat import router as chat_router
 from backend.routes.auth import router as auth_router
+from backend.routes.approvals import router as approvals_router
 
 
 setup_logging()
@@ -26,7 +27,6 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Rate limiting configuration
 app.state.limiter = limiter
 
 app.add_exception_handler(
@@ -79,4 +79,10 @@ app.include_router(
     auth_router,
     prefix="/api/auth",
     tags=["Authentication"],
+)
+
+app.include_router(
+    approvals_router,
+    prefix="/api/approvals",
+    tags=["Ticket Approvals"],
 )

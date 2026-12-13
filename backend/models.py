@@ -65,3 +65,41 @@ class Ticket(Base):
         DateTime,
         server_default=text("CURRENT_TIMESTAMP"),
     )
+
+
+class ApprovalRequest(Base):
+    __tablename__ = "approval_requests"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    customer_id = Column(
+        String,
+        ForeignKey("customers.customer_id"),
+        nullable=False,
+    )
+
+    issue = Column(String, nullable=False)
+
+    status = Column(
+        String(20),
+        nullable=False,
+        default="pending",
+    )
+
+    ticket_id = Column(
+        String,
+        ForeignKey("tickets.ticket_id"),
+        nullable=True,
+    )
+
+    created_at = Column(
+        DateTime,
+        server_default=text("CURRENT_TIMESTAMP"),
+    )
